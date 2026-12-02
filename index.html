@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuigo - Location de vélos</title>
+  <link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="logo">Nui<span>GO</span></div>
+
+    <nav>
+      <button class="nav-link active" data-page="accueil"><span class="icon icon-home" aria-hidden="true"></span>Accueil</button>
+      <button class="nav-link" data-page="reservations"><span class="icon icon-event" aria-hidden="true"></span>Mes réservations</button>
+      <button class="nav-link" data-page="profil"><span class="icon icon-person" aria-hidden="true"></span>Mon profil</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <p>Location de vélos au Mans</p>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="city-label">Le Mans <span>Location de vélos</span></p>
+      </div>
+      <button class="avatar" id="profileShortcut" aria-label="Mon profil">N</button>
+    </header>
+
+    <!-- ACCUEIL -->
+    <section id="accueil" class="page active">
+      <section id="carte-velos" class="map-section">
+        <div class="map-heading section-heading">
+          <h1>Trouver un vélo</h1>
+          <span id="count" class="live-badge"></span>
+        </div>
+        <div class="map-toolbar">
+          <input id="search" type="search" aria-label="Rechercher un vélo" placeholder="Rechercher un modèle…">
+          <button id="locateBtn"><span class="icon icon-locate" aria-hidden="true"></span>Me localiser</button>
+          <button id="resetMap">Voir tous les vélos</button>
+        </div>
+        <p id="mapStatus" role="status"></p>
+        <div class="discovery-grid">
+        <div class="discovery-map">
+        <div id="map" class="map-frame"></div>
+        <p class="mockup-caption">Sélectionnez un repère pour voir le vélo et son tarif.</p>
+        </div>
+
+      <section class="bike-panel" aria-labelledby="bikePanelTitle">
+      <div id="velos" class="section-heading">
+        <div>
+          <h2 id="bikePanelTitle">Choisir un vélo</h2>
+        </div>
+      </div>
+
+      <div class="bike-grid">
+        <article class="bike-card">
+          <div class="bike-image purple"><span class="icon icon-bike" aria-hidden="true"></span></div>
+          <div class="bike-info">
+            <span class="available">● Disponible</span>
+            <h3>Nuigo City</h3>
+            <p>Vélo classique pour la ville.</p>
+            <div class="bike-footer">
+              <strong>2 € <small>/ heure</small></strong>
+              <button class="select-bike" data-bike="Nuigo City" data-price="2">Réserver</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bike-card">
+          <div class="bike-image pink"><span class="icon icon-bike" aria-hidden="true"></span></div>
+          <div class="bike-info">
+            <span class="available">● Disponible</span>
+            <h3>Nuigo Sport</h3>
+            <p>Pour les trajets rapides.</p>
+            <div class="bike-footer">
+              <strong>3 € <small>/ heure</small></strong>
+              <button class="select-bike" data-bike="Nuigo Sport" data-price="3">Réserver</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bike-card">
+          <div class="bike-image blue"><span class="icon icon-electric" aria-hidden="true"></span></div>
+          <div class="bike-info">
+            <span class="available">● Disponible</span>
+            <h3>Nuigo électrique</h3>
+            <p>Pour rouler sans effort.</p>
+            <div class="bike-footer">
+              <strong>5 € <small>/ heure</small></strong>
+              <button class="select-bike" data-bike="Nuigo électrique" data-price="5">Réserver</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      </section>
+      </div>
+      </section>
+
+      <section id="booking" class="booking-panel">
+        <div>
+          <h2>Votre trajet</h2>
+          <p>Choisissez votre départ et la durée de location.</p>
+        </div>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-group">
+            <label for="bike">Vélo choisi</label>
+            <select id="bike" required>
+              <option value="">Choisir un vélo</option>
+              <option value="Nuigo City">Nuigo City</option>
+              <option value="Nuigo Sport">Nuigo Sport</option>
+              <option value="Nuigo électrique">Nuigo électrique</option>
+            </select>
+            <p id="bikeError" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" required>
+            <p id="dateError" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="time">Heure</label>
+            <input type="time" id="time" required>
+            <p id="timeError" class="field-error" aria-live="polite"></p>
+            <button id="nextSlot" type="button" class="text-button" hidden>Choisir le prochain créneau</button>
+          </div>
+
+          <div class="form-group">
+            <label for="duration">Durée</label>
+            <select id="duration" required>
+              <option value="1">1 heure</option>
+              <option value="2">2 heures</option>
+              <option value="3">3 heures</option>
+              <option value="4">4 heures</option>
+            </select>
+            <p id="durationError" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="quick-times" role="group" aria-label="Départ rapide"><span>Partir dans</span><button type="button" data-minutes="15">15 min</button><button type="button" data-minutes="30">30 min</button><button type="button" data-minutes="60">1 heure</button></div>
+
+          <div class="booking-total">
+            <span>Prix total <small id="priceCalculation"></small></span>
+            <strong id="totalPrice">0 €</strong>
+          </div>
+
+          <p id="bookingStatus" role="status"></p><button type="submit" class="submit-button"><span id="checkoutLabel">Passer au paiement</span><span class="icon icon-arrow" aria-hidden="true"></span></button>
+        </form>
+      </section>
+    </section>
+
+    <!-- RESERVATIONS -->
+    <section id="reservations" class="page">
+      <div class="page-title">
+        <h1>Mes réservations</h1>
+        <p>Retrouvez toutes vos réservations.</p>
+      </div>
+      <div id="reservationList" class="reservation-list"></div>
+    </section>
+
+    <!-- PROFIL -->
+    <section id="profil" class="page">
+      <div class="page-title">
+        <h1>Mon profil</h1>
+        <p>Gérez vos informations personnelles.</p>
+      </div>
+
+      <form id="profileForm" class="profile-card">
+        <div class="profile-avatar">M</div>
+
+        <label for="fullName">Nom complet</label>
+        <input type="text" id="fullName" placeholder="Votre nom" required>
+
+        <label for="email">Adresse e-mail</label>
+        <input type="email" id="email" placeholder="exemple@email.com" required>
+
+        <button type="submit" class="submit-button">Enregistrer les modifications</button>
+        <div class="profile-settings"><h2>Paramètres du profil</h2><p>Vos réservations seront conservées.</p><button type="button" id="logoutBtn" class="logout">Effacer mon profil</button></div>
+      </form>
+    </section>
+
+    <div id="message" class="message" role="status"></div>
+  </main>
+
+
+<script src="vendor/leaflet.js"></script><script src="demo.js"></script><script src="app.js"></script><script src="ux.js"></script></body>
+</html>

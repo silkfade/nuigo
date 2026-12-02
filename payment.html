@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NuiGO — Paiement</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="checkout-body">
+  <main class="checkout-shell">
+    <a class="logo checkout-logo" href="index.html">Nui<span>GO</span></a>
+    <ol class="checkout-steps" aria-label="Étapes de réservation"><li>01 · Vélo</li><li aria-current="step">02 · Paiement</li><li>03 · Confirmation</li></ol>
+    <section class="checkout-card">
+      <h1 id="paymentTitle">Paiement</h1>
+      <p id="checkoutIntro">Vérifiez votre réservation avant de confirmer.</p>
+      <div id="orderSummary" class="order-summary"></div>
+      <div id="paymentControls" hidden>
+        <div class="demo-bank-card" aria-label="Carte sélectionnée">
+          <div>NuiGO <span>CARTE</span></div>
+          <strong>4242 &nbsp; 4242 &nbsp; 4242 &nbsp; 4242</strong>
+          <div>VOYAGEUR <span>12/30</span></div>
+        </div>
+        <p class="payment-note">Montant total indiqué ci-dessus.</p>
+        <button id="payButton" class="submit-button">Confirmer le paiement</button>
+        <button id="declineButton" class="secondary-button" hidden>Paiement refusé</button>
+      </div>
+      <p id="paymentStatus" role="status" aria-live="polite"></p>
+      <a id="viewBookings" class="submit-button checkout-link" href="index.html#reservations" hidden>Voir ma réservation →</a>
+      <a id="pickupMap" class="secondary-button checkout-link" hidden>Voir le lieu de retrait sur la carte</a>
+      <a id="backLink" class="back-link" href="index.html#accueil">← Revenir sans payer</a>
+    </section>
+  </main>
+  <script src="demo.js"></script><script src="payment.js"></script>
+</body>
+</html>

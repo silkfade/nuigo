@@ -1,0 +1,829 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f7fb;
+  color: #24213a;
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  background: #fff;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  border-right: 1px solid #eee;
+}
+
+.logo {
+  font-size: 29px;
+  font-weight: 900;
+  color: #6636d8;
+  margin: 5px 10px 55px;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #f08bb7;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-link {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 15px;
+  border-radius: 12px;
+  color: #77748b;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: #eee8ff;
+  color: #6636d8;
+  font-weight: bold;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  color: #888;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.logout {
+  margin-top: 20px;
+  border: 0;
+  background: #fff0f0;
+  color: #d44c65;
+  padding: 12px;
+  border-radius: 10px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.main-content {
+  margin-left: 245px;
+  width: calc(100% - 245px);
+  padding: 30px 45px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.topbar h2 {
+  font-size: 23px;
+}
+
+.topbar p,
+.section-heading p,
+.page-title p {
+  color: #8c899d;
+  margin-top: 7px;
+}
+
+.avatar,
+.profile-avatar {
+  background: #6636d8;
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.hero {
+  min-height: 300px;
+  border-radius: 25px;
+  padding: 45px;
+  background: linear-gradient(120deg, #4821a9, #794ce5, #a47cf1);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 450px;
+}
+
+.tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: #e9ddff;
+}
+
+.hero h1 {
+  font-size: 46px;
+  line-height: 1.15;
+  margin: 18px 0;
+}
+
+.hero p {
+  color: #eee7ff;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.hero-button {
+  display: inline-block;
+  background: white;
+  color: #6636d8;
+  padding: 13px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero-decoration {
+  width: 300px;
+  height: 230px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.circle {
+  position: absolute;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+}
+
+.circle-one {
+  width: 250px;
+  height: 250px;
+}
+
+.circle-two {
+  width: 180px;
+  height: 180px;
+}
+
+.bike-symbol {
+  font-size: 100px;
+  position: relative;
+  z-index: 1;
+  filter: grayscale(1) brightness(0) invert(1);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 25px 0 40px;
+}
+
+.stat {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.stat strong {
+  color: #6636d8;
+  font-size: 25px;
+}
+
+.stat span {
+  color: #888;
+  font-size: 13px;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading h2,
+.booking-panel h2 {
+  font-size: 23px;
+}
+
+.bike-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.bike-card {
+  background: white;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #29204b0a;
+}
+
+.bike-image {
+  height: 155px;
+  display: grid;
+  place-items: center;
+  font-size: 75px;
+}
+
+.bike-image.purple {
+  background: #eee7ff;
+}
+
+.bike-image.pink {
+  background: #ffe9f1;
+}
+
+.bike-image.blue {
+  background: #e7f0ff;
+}
+
+.bike-info {
+  padding: 20px;
+}
+
+.available {
+  color: #22a36a;
+  font-size: 12px;
+}
+
+.bike-info h3 {
+  margin: 12px 0 7px;
+}
+
+.bike-info p {
+  color: #888;
+  font-size: 13px;
+}
+
+.bike-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.bike-footer strong {
+  color: #6636d8;
+  font-size: 19px;
+}
+
+.bike-footer small {
+  font-size: 11px;
+  color: #999;
+  font-weight: normal;
+}
+
+.select-bike,
+.submit-button {
+  background: #6636d8;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.select-bike:hover,
+.submit-button:hover {
+  background: #4d25ad;
+}
+
+.booking-panel {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  margin: 40px 0;
+}
+
+.booking-panel .tag {
+  color: #885de5;
+}
+
+.booking-panel h2 {
+  margin: 12px 0 8px;
+}
+
+.booking-panel p {
+  color: #888;
+  margin-bottom: 25px;
+}
+
+#bookingForm {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label,
+.profile-card label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e4e1ed;
+  border-radius: 9px;
+  background: white;
+  font-size: 14px;
+  color: #24213a;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #c7b4ff;
+  border-color: #6636d8;
+}
+
+.booking-total {
+  background: #f5f1ff;
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  grid-column: 1 / -1;
+}
+
+.booking-total strong {
+  color: #6636d8;
+  font-size: 22px;
+}
+
+#bookingForm .submit-button {
+  grid-column: 1 / -1;
+  padding: 15px;
+}
+
+.page-title {
+  margin: 20px 0 30px;
+}
+
+.page-title h1 {
+  font-size: 30px;
+}
+
+.reservation-list {
+  display: grid;
+  gap: 15px;
+}
+
+.reservation-card,
+.profile-card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.reservation-card h3 {
+  color: #6636d8;
+  margin-bottom: 10px;
+}
+
+.reservation-card p {
+  color: #777;
+  margin: 7px 0;
+}
+
+.cancel-button {
+  margin-top: 15px;
+  background: #fff0f0;
+  color: #d44c65;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.empty-message {
+  color: #888;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.profile-card {
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.profile-avatar {
+  width: 75px;
+  height: 75px;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.profile-card .submit-button {
+  margin-top: 12px;
+}
+
+.message {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  background: #24213a;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.message.show {
+  opacity: 1;
+}
+
+@media (max-width: 1000px) {
+  .main-content {
+    padding: 25px;
+  }
+
+  .bike-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 75px;
+    padding: 20px 8px;
+  }
+
+  .logo {
+    font-size: 15px;
+    margin: 10px 0 35px;
+    text-align: center;
+  }
+
+  .nav-link {
+    font-size: 0;
+    text-align: center;
+    padding: 15px 5px;
+  }
+
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 75px;
+    width: calc(100% - 75px);
+    padding: 18px;
+  }
+
+  .hero {
+    padding: 28px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero-decoration {
+    display: none;
+  }
+
+  .bike-grid,
+  .stats,
+  #bookingForm {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-total,
+  #bookingForm .submit-button {
+    grid-column: auto;
+  }
+}
+
+
+/* Carte interactive Nuigo */
+.map-section {
+  margin: 38px 0 42px;
+}
+.map-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.locate-button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 17px;
+  background: #eee8ff;
+  color: #6636d8;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.locate-button:hover { background: #dfd3ff; }
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(230px, .8fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.map-frame {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #e9eddf;
+  border: 1px solid #e6e2ef;
+}
+.city-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  object-fit: cover;
+}
+.map-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+}
+.map-marker span {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: #6636d8;
+  color: white;
+  border: 3px solid white;
+  box-shadow: 0 3px 12px #21134b55;
+  font-size: 18px;
+}
+.map-marker small {
+  background: white;
+  color: #30264b;
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 10px;
+  font-weight: bold;
+  box-shadow: 0 2px 7px #0002;
+}
+.map-marker.closest span {
+  background: #16a36a;
+  animation: markerPulse 1.4s infinite;
+}
+.user-marker { z-index: 4; }
+.user-marker span {
+  width: 19px;
+  height: 19px;
+  background: #1687ee;
+  border: 4px solid white;
+  box-shadow: 0 0 0 8px #1687ee35, 0 2px 8px #0005;
+}
+.user-marker small { color: #1265b4; }
+@keyframes markerPulse {
+  0%, 100% { box-shadow: 0 0 0 0 #16a36a55; }
+  50% { box-shadow: 0 0 0 10px #16a36a00; }
+}
+.nearest-panel {
+  background: white;
+  border-radius: 18px;
+  padding: 23px;
+  box-shadow: 0 5px 20px #29204b0a;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.nearest-panel .tag { color: #885de5; }
+.nearest-panel h3 { margin: 14px 0 8px; font-size: 20px; }
+.nearest-panel > p { color: #858195; font-size: 13px; line-height: 1.55; }
+.nearest-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 17px 0;
+  padding: 13px;
+  border-radius: 12px;
+  background: #f3efff;
+}
+.nearest-bike-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: white;
+  font-size: 22px;
+}
+.nearest-result strong, .nearest-result span { display: block; }
+.nearest-result strong { font-size: 14px; }
+.nearest-result span { color: #77748b; font-size: 12px; margin-top: 4px; }
+.nearest-panel .submit-button { width: 100%; margin-top: 17px; }
+.nearest-panel .submit-button:disabled { opacity: .45; cursor: not-allowed; }
+.map-note { margin-top: auto; padding-top: 18px; font-size: 11px !important; }
+@media (max-width: 900px) {
+  .map-layout { grid-template-columns: 1fr; }
+  .map-frame, .city-map { min-height: 300px; }
+}
+@media (max-width: 700px) {
+  .map-heading { align-items: flex-start; flex-direction: column; }
+  .map-frame, .city-map { min-height: 250px; }
+}
+/* Static night concept, inspired by the NuiGO mobile reference. */
+body { background:#10101e;color:#f4f1fb; }
+.sidebar { background:#141322;border-color:#27243b; }
+.logo { color:#fff;letter-spacing:-1px;font-size:36px; }
+.logo span { color:#a348f7; }
+.nav-link { color:#a49eb9;cursor:default; }
+.nav-link.active,.nav-link:hover { background:#28203f;color:#b977ff; }
+.sidebar-bottom { color:#77728e; }
+.logout { background:#241d32;color:#ad91c1;cursor:default; }
+.main-content { padding:32px 42px;max-width:1800px; }
+.topbar { margin-bottom:38px; }.topbar h2 { font-size:21px; }
+.topbar p,.section-heading p { color:#9490aa;font-size:14px; }
+.avatar { background:#29203e;border:1px solid #524064;color:#d2b2ff; }
+.map-section { margin:0 0 36px; }
+.map-heading { margin-bottom:24px; }.map-heading h2 { font-size:32px;font-weight:600;letter-spacing:-1px;margin-top:10px; }
+.tag,.nearest-panel .tag { color:#af6bf9;font-size:10px;letter-spacing:2.5px; }
+.live-badge { color:#b6a5cf;font-size:12px;background:#201b31;border:1px solid #342944;padding:10px 14px;border-radius:30px;white-space:nowrap; }
+.map-layout { grid-template-columns:minmax(0,1fr) 285px;gap:20px; }
+.map-frame { height:540px;min-height:0;border:1px solid #343047;border-radius:24px;background:#151528; }
+.city-map { width:100%;height:100%;min-height:0;object-fit:cover; }
+.map-location,.map-search { position:absolute;left:22px;top:22px;background:#252039ed;border:1px solid #514064;border-radius:15px;display:flex;align-items:center;gap:14px;padding:13px 17px;width:270px; }
+.map-location strong { font-size:13px; }.map-location small { display:block;font-size:11px;color:#aaa3bc;margin-top:4px; }.map-location>span:last-child { margin-left:auto;color:#ae91d6; }
+.location-dot { color:#b05bff;font-size:30px; }
+.map-search { top:101px;background:#171525db;color:#a18ab8;font-size:25px;padding:8px 17px; }.map-search span { font-size:12px;color:#9187a5; }
+.map-key { position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:8px;background:#171525df;border:1px solid #393049;border-radius:30px;padding:12px 16px;color:#afa6bf;font-size:10px; }
+.key-dot { width:7px;height:7px;border-radius:50%;background:#318cfa; }.purple-dot { background:#a348f7;margin-left:10px; }
+.map-compass { position:absolute;right:23px;bottom:22px;text-align:center;font-size:12px;color:#c4b9d7;line-height:1.8; }
+.nearest-panel { border:1px solid #343047;border-radius:24px;background:linear-gradient(150deg,#252037,#171524);padding:28px;box-shadow:none; }
+.nearest-panel h3 { font-size:31px;line-height:1.2;font-weight:600;letter-spacing:-1px;margin:22px 0 15px; }.nearest-panel>p { color:#a59cb7; }
+.night-bike { width:100%;height:120px;display:grid;place-items:center;color:#c79bf5; }.night-bike svg { width:120px;filter:drop-shadow(0 0 22px #9b44ef66); }
+.bike-preview { width:100%;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #3b304b;padding-top:20px; }.bike-preview h4 { margin:9px 0 6px; }.bike-preview p { font-size:11px;color:#a59cb7; }.bike-preview>strong { color:#d5b7fb;font-size:21px; }.bike-preview small { display:block;color:#94889f;font-size:10px;font-weight:400;margin-top:5px; }.available { color:#8dd1b6; }
+.preview-button { background:#913cea;border:1px solid #ad63f4;border-radius:12px;width:100%;padding:14px 16px;font-size:13px;font-weight:600;margin-top:25px;display:flex;justify-content:space-between; }
+.map-note { font-size:11px!important; }.mockup-caption { color:#716a82;font-size:10px;margin-top:12px; }
+.hero { display:none; }.stats { margin:0 0 36px;gap:20px; }.stat { background:#191726;border:1px solid #2a253a;border-radius:16px;padding:18px 24px; }.stat strong { color:#b577fa;font-size:23px; }.stat span { color:#8f859f; }
+.bike-card,.booking-panel { background:#191726;border:1px solid #30283f; }.bike-image.purple { background:#29203d; }.bike-image.pink { background:#302035; }.bike-image.blue { background:#1e283e; }.bike-info p,.booking-panel p { color:#9d91ad; }.bike-footer strong { color:#be85ff; }.select-bike,.submit-button { background:#8739dc;cursor:default; }.booking-total { background:#282039; }input,select { background:#151321;border-color:#393047;color:#bbb0c9; }
+@media(min-width:1500px){.map-frame{height:600px;}.map-layout{grid-template-columns:minmax(0,1fr) 320px;}}
+@media(max-width:1150px){.main-content{padding:25px;}.sidebar{width:200px;}.main-content{margin-left:200px;width:calc(100% - 200px);}.map-layout{grid-template-columns:1fr;}.nearest-panel{display:none;}.map-heading h2{font-size:28px;}}
+@media(max-width:700px){.sidebar{position:relative;width:100%;height:auto;padding:20px;border-right:0;border-bottom:1px solid #30283f;}.logo{font-size:30px;margin:0;text-align:left;}.sidebar nav,.sidebar-bottom{display:none;}body{display:block;}.main-content{margin:0;width:100%;padding:24px 16px;}.topbar{margin-bottom:28px;}.map-heading{gap:15px;}.map-heading h2{font-size:27px;}.map-frame{height:500px;}.city-map{object-position:48% center;}.map-location,.map-search{left:16px;width:calc(100% - 32px);}.map-key{left:12px;padding:10px;font-size:9px;}.stats{grid-template-columns:repeat(3,1fr);gap:8px;}.stat{padding:16px 10px;}.stat strong{font-size:22px;}.stat span{font-size:10px;}.bike-grid{grid-template-columns:1fr;}.booking-panel{padding:20px;}}
+/* Interactive application */
+[hidden]{display:none!important}button{font-family:inherit;cursor:pointer!important}button:focus-visible,a:focus-visible{outline:3px solid #be85ff;outline-offset:4px}button:disabled{opacity:.5;cursor:wait!important}.map-toolbar{display:flex;gap:12px;margin-bottom:12px}.map-toolbar input{max-width:340px}.map-toolbar button,.leaflet-popup-content button{background:#8739dc;color:white;border:0;border-radius:10px;padding:12px 16px}.map-frame{z-index:0;height:540px}.bike-pin{display:grid;place-items:center;background:#913cea;border:2px solid #d9baff;border-radius:50% 50% 50% 4px;box-shadow:0 5px 20px #0008;font-size:23px}.bike-pin.occupied{background:#65596e;border-color:#b5a9bc;filter:grayscale(1)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#252039;color:#fff}.leaflet-popup-content{line-height:2}.leaflet-container{font-family:Arial,sans-serif}.leaflet-control-attribution{font-size:10px!important}.reservation-card,.profile-card,.empty-message{background:#191726;border:1px solid #383047;color:#e7dff2}.reservation-card h3{color:#c58bff}.reservation-card p{color:#b2a8c1;line-height:1.8}.reservation-card .countdown{color:#d6b1ff;font-size:23px;font-variant-numeric:tabular-nums}.reservation-card progress{display:block;width:100%;height:9px;accent-color:#a44cf3;margin:15px 0}.cancel-button{background:#372133;color:#ffb7ce}.avatar{border:1px solid #59456f}.message{z-index:2000;max-width:calc(100vw - 32px);background:#3b2658;line-height:1.5}#bookingStatus{grid-column:1/-1;margin:0;color:#d1b4eb}#mapStatus{font-size:13px;color:#b1a0c4;margin:12px 0}.booking-panel input,.booking-panel select{color-scheme:dark}.profile-card input{background:#151321;color:#eee}.booking-total strong{color:#c48bff}.section-heading h2{line-height:1.25}.bike-info p{line-height:1.6}
+@media(max-width:700px){.sidebar nav{display:flex;flex-direction:row;gap:6px;margin-top:16px}.nav-link{font-size:12px;padding:12px 8px;flex:1}.sidebar-bottom{display:block}.sidebar-bottom p{display:none}.logout{width:auto;margin-top:12px;font-size:11px;padding:8px}.map-toolbar{flex-wrap:wrap}.map-toolbar input{max-width:none;flex-basis:100%}.map-toolbar button{flex:1;font-size:12px}.map-frame{height:440px}.map-heading{align-items:flex-start}.reservation-card .countdown{font-size:19px}.bike-grid{grid-template-columns:1fr}.main-content{padding-bottom:40px}}
+.leaflet-tile-pane{filter:invert(1) grayscale(1) sepia(.45) hue-rotate(215deg) saturate(1.8) brightness(.85) contrast(.9)}
+.leaflet-container{background:#151321}
+.leaflet-bar a,.leaflet-bar a:hover{background:#29203e;color:#e6cfff;border-color:#524064}
+.leaflet-control-attribution{background:#191726e8!important;color:#b2a8c1}
+.leaflet-control-attribution a{color:#c58bff}
+.demo-banner{padding:12px 16px;margin-bottom:24px;border:1px solid #50346a;border-radius:12px;background:#241b35;color:#d6b1ff;font-size:11px;letter-spacing:1px;line-height:1.6}
+.checkout-body{display:block;min-height:100vh;background:radial-gradient(ellipse at top,#2b1c42 0,#10101e 65%)}
+.checkout-shell{width:min(100% - 32px,620px);margin:0 auto;padding:40px 0}
+.checkout-logo{display:inline-block;text-decoration:none;margin:0 0 24px}
+.checkout-steps{display:flex;justify-content:space-between;gap:8px;list-style:none;font-size:12px;color:#9890aa;margin:28px 0;padding:0}
+.checkout-steps [aria-current]{color:#d4a3ff}
+.checkout-card{padding:32px;background:#191726;border:1px solid #423152;border-radius:24px;box-shadow:0 24px 70px #0003}
+.checkout-card h1{font-size:30px;line-height:1.2;margin:16px 0}
+.checkout-card p{color:#b2a8c1;font-size:14px;line-height:1.7}
+.order-summary{padding:20px;background:#241d33;border:1px solid #3b2d4f;border-radius:14px;margin:24px 0}
+.order-summary h2{font-size:18px}.order-summary p{margin:10px 0}.order-summary strong{font-size:24px;color:#d4a3ff}
+.demo-bank-card{padding:24px;border:1px solid #925fbe;border-radius:18px;background:linear-gradient(125deg,#543280,#29203d);color:#eee2ff}
+.demo-bank-card div{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:1px}
+.demo-bank-card strong{display:block;margin:30px 0;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.payment-note{margin:16px 0 24px}.checkout-card button,.checkout-link{display:block;width:100%;padding:15px;text-align:center;text-decoration:none}
+.secondary-button{background:transparent;color:#ceb1e8;border:1px solid #514064;border-radius:9px;margin-top:12px}
+.secondary-button:hover{background:#29203d}.back-link{display:block;margin-top:20px;color:#bcb0cd;text-align:center;font-size:14px}
+#paymentStatus{margin:20px 0;color:#dfc6f7}.checkout-footer{margin:24px 10px;text-align:center;color:#9586a6;font-size:12px;line-height:1.7}
+@media(max-width:450px){.checkout-card{padding:22px}.checkout-card h1{font-size:26px}.demo-bank-card{padding:18px}.demo-bank-card strong{font-size:18px}.checkout-steps{font-size:10px}}
+/* Typography and shared Google Material icons (bundled locally). */
+@font-face{font-family:Manrope;src:url('vendor/manrope.ttf') format('truetype');font-style:normal;font-weight:200 800;font-display:swap}
+body,input,select,button,.leaflet-container{font-family:Manrope,system-ui,sans-serif}
+body{font-size:14px;line-height:1.5}
+h1,h2,h3{font-weight:650;letter-spacing:-.035em}
+input,select{font-size:14px}
+.icon{display:inline-block;width:22px;height:22px;flex:0 0 auto;background:currentColor;mask:var(--icon) center/contain no-repeat;-webkit-mask:var(--icon) center/contain no-repeat;vertical-align:middle}
+.icon-home{--icon:url('vendor/icons/home.svg')}.icon-event{--icon:url('vendor/icons/event.svg')}.icon-person{--icon:url('vendor/icons/person.svg')}.icon-bike{--icon:url('vendor/icons/directions_bike.svg')}.icon-electric{--icon:url('vendor/icons/electric_bike.svg')}.icon-locate{--icon:url('vendor/icons/my_location.svg')}.icon-arrow{--icon:url('vendor/icons/arrow_forward.svg')}
+.nav-link{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;padding:13px 12px;border-radius:8px;white-space:nowrap}
+.nav-link.active,.nav-link:hover{font-weight:500}
+.sidebar nav{gap:6px}.sidebar .logo{margin-bottom:40px;font-weight:800}
+.sidebar-bottom{font-size:12px}.logout{font-size:12px;background:transparent;text-align:left;padding:0;color:#a59cb7}
+.main-content{padding-top:24px}
+.demo-banner{display:flex;align-items:center;gap:12px;padding:0 0 12px;border:0;border-bottom:1px solid #30283f;border-radius:0;background:none;font-size:12px;letter-spacing:0;color:#c9a9eb;margin-bottom:20px}
+.demo-banner span{color:#9690a5;border-left:1px solid #42344f;padding-left:12px}
+.topbar{margin-bottom:28px}.topbar .city-label{margin:0;font-size:15px;font-weight:600;color:#e2dce9}.city-label span{font-size:12px;font-weight:400;color:#9690a5;margin-left:14px}
+.avatar{width:38px;height:38px;font-size:13px}
+.map-heading{align-items:center;margin-bottom:20px;gap:16px}.map-heading h1{font-size:30px;line-height:1.2}
+.live-badge{padding:0;border:0;background:none;font-size:12px;border-radius:0;color:#9dccb9}
+.map-toolbar{gap:10px}.map-toolbar input{flex:1;max-width:none}.map-toolbar button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12px;white-space:nowrap;background:#251e34;border:1px solid #42334f;border-radius:8px;padding:10px 14px}
+.map-toolbar button:hover{background:#352546}.map-toolbar .icon{width:18px;height:18px}
+.map-frame{border-radius:12px}.map-section{margin-bottom:40px}.mockup-caption{font-size:12px;color:#9890a5;margin-top:10px}
+#mapStatus:empty{display:none}.bike-pin{color:#fff}.bike-pin .icon{width:26px;height:26px}
+.section-heading{margin-bottom:20px}.section-heading h2,.booking-panel h2{font-size:22px}.section-heading p,.booking-panel p{font-size:13px;margin-top:6px}
+.bike-grid{gap:18px}.bike-card{border-radius:12px;box-shadow:none}.bike-image{height:125px}.bike-image .icon{width:86px;height:86px;color:#c6a3e8}.bike-image.pink .icon{color:#d3a6c8}.bike-image.blue .icon{color:#a5bde3}
+.bike-info{padding:20px}.bike-info h3{font-size:18px;margin-top:8px}.bike-info p{font-size:13px}.available{font-size:11px}.bike-footer strong{font-size:20px}.bike-footer small{font-size:11px;font-weight:400;color:#a399b1}.select-bike{font-size:12px;border-radius:7px;padding:10px 14px}
+.booking-panel{margin-top:32px;border-radius:12px;padding:28px;display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:36px;align-items:start}
+.booking-panel>div p{max-width:220px;line-height:1.7}.booking-panel form{margin-top:0}.booking-panel .submit-button{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px}.booking-total{border-radius:8px}.booking-total span{font-size:13px}.form-group label{font-size:12px;font-weight:500}
+.page-title h1{font-size:30px}.page-title p{font-size:14px}.checkout-card{border-radius:14px}.checkout-card h1{font-size:28px;margin:0 0 12px}.checkout-footer{text-align:left;margin-left:0}.checkout-body{background:#10101e}.checkout-logo{font-weight:800}
+@media(max-width:1100px){.booking-panel{grid-template-columns:1fr;gap:24px}.booking-panel>div p{max-width:none}.bike-info{padding:16px}}
+@media(max-width:700px){.sidebar{padding:18px 16px 12px}.sidebar .logo{margin:0;font-size:27px}.sidebar nav{gap:4px;margin-top:14px}.nav-link{flex-direction:column;gap:5px;padding:9px 4px;font-size:11px;white-space:normal;text-align:center;justify-content:center}.nav-link .icon{width:21px;height:21px}.sidebar-bottom{position:absolute;right:16px;top:15px}.logout{margin:0;padding:8px 0;font-size:10px}.main-content{padding-top:18px}.demo-banner{font-size:11px;margin-bottom:18px}.topbar{margin-bottom:24px}.topbar .city-label{font-size:14px}.city-label span{display:block;margin:2px 0 0;font-size:11px}.map-heading{gap:8px;align-items:flex-start;margin-bottom:18px}.map-heading h1{font-size:27px}.live-badge{font-size:12px}.map-toolbar button{padding:10px;font-size:11px}.map-frame{height:400px}.mockup-caption{font-size:11px}.map-section{margin-bottom:30px}.bike-image{height:110px}.bike-info{padding:20px}.booking-panel{padding:20px;gap:22px}.section-heading h2,.booking-panel h2{font-size:21px}.checkout-card h1{font-size:25px}}
+@media(max-width:700px){.map-toolbar input{flex:1 0 100%;width:100%}}
+/* Selection, booking guidance and mobile navigation. */
+html{scroll-padding-top:24px;scroll-padding-bottom:100px}
+.bike-card.selected{border-color:#be85ff;box-shadow:0 0 0 2px #be85ff45}
+.bike-pin.selected{background:#c58bff;color:#20152e;box-shadow:0 0 0 6px #c58bff55}
+.bike-info .bike-address{margin:12px 0 3px;color:#cec2dd;font-size:12px;min-height:38px}
+.bike-distance{display:block;color:#aaa0bb;font-size:11px}
+.text-button{border:0;background:none;color:#c99bf5;padding:6px 0;font-size:12px;text-align:left;text-decoration:underline;text-underline-offset:4px}
+.text-button:hover{color:#e6cfff}
+.quick-times{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.quick-times>span{font-size:12px;color:#b2a8c1;margin-right:4px}
+.quick-times button{border:1px solid #534162;border-radius:7px;padding:8px 12px;background:#251e34;color:#e1d4ed}
+.quick-times button[aria-pressed=true]{background:#623095;border-color:#bf83f2}
+.booking-panel .field-error{color:#ffb3c6;font-size:12px;margin:6px 0 0;line-height:1.5}
+.field-error:empty{display:none}
+[aria-invalid=true]{border-color:#ef91aa}
+#priceCalculation{display:block;margin-top:4px;font-size:12px;color:#bfb0d0;font-weight:400}
+.profile-settings{grid-column:1/-1;border-top:1px solid #393047;margin-top:24px;padding-top:20px}
+.profile-settings h2{font-size:16px}.profile-settings p{font-size:12px;color:#afa2be;margin:6px 0 12px}
+.profile-settings .logout{font-size:12px;color:#e6b3c4;border:1px solid #604254;padding:10px 14px;border-radius:8px;width:auto}
+.pickup-details{margin:16px 0 20px;display:grid;grid-template-columns:65px 1fr;gap:10px 14px;font-size:13px}
+.pickup-details dt{color:#aaa0bb}.pickup-details dd{margin:0;color:#eee4f7}
+@media(max-width:700px){
+ .sidebar nav{position:fixed;bottom:0;left:0;right:0;z-index:1000;margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#191726;border-top:1px solid #463453;display:flex;gap:6px}
+ .sidebar-bottom{display:none}
+ .main-content{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+ .message{bottom:95px}
+ .booking-panel .submit-button{font-size:12px;gap:6px;padding-left:10px;padding-right:10px}
+}
+/* Map and bicycle picker share the same workspace. */
+.discovery-grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}
+.discovery-map,.bike-panel{min-width:0}
+.discovery-map .map-frame{height:480px}
+.bike-panel .section-heading{margin:0 0 12px}
+.bike-panel .section-heading h2{font-size:18px}
+.bike-panel .bike-grid{grid-template-columns:1fr;gap:10px}
+.bike-panel .bike-card{position:relative}
+.bike-panel .bike-image{position:absolute;left:14px;top:14px;width:40px;height:40px;border-radius:9px}
+.bike-panel .bike-image .icon{width:30px;height:30px}
+.bike-panel .bike-info{padding:12px 14px}
+.bike-panel .available{display:block;margin-left:52px;font-size:10px;line-height:16px}
+.bike-panel .bike-info h3{margin:0 0 8px 52px;font-size:16px;line-height:24px}
+.bike-panel .bike-info>p:not(.bike-address){display:none}
+.bike-panel .bike-info .bike-address{min-height:0;margin:0;font-size:11px;line-height:17px}
+.bike-panel .bike-distance{display:inline;font-size:10px}
+.bike-panel .show-on-map{font-size:11px;padding:3px 0}
+.bike-panel .bike-footer{margin-top:6px}
+.bike-panel .bike-footer strong{font-size:18px}
+.bike-panel .select-bike{padding:8px 12px;font-size:11px}
+@media(min-width:1500px){.discovery-grid{grid-template-columns:minmax(0,1fr) 380px}}
+@media(max-width:1000px){.discovery-grid{grid-template-columns:1fr}.discovery-map .map-frame{height:320px}.bike-panel .bike-grid{grid-template-columns:1fr}.discovery-grid{gap:16px}}
+@media(max-width:700px){.discovery-map .map-frame{height:280px}.map-section{margin-bottom:24px}.bike-panel .bike-info{padding:12px 14px}}
